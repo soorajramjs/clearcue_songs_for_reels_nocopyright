@@ -1,0 +1,51 @@
+name: Catalogue (weekly)
+
+# Adds new commercial-use Jamendo tracks to the listening index and refreshes the
+# brief fingerprints. Needs the JAMENDO_CLIENT_ID repository secret.
+on:
+  schedule:
+    - cron: "0 22 * * 6" # Sunday 03:30 IST
+  workflow_dispatch:
+    inputs:
+      new_per_run:
+        description: "How many new tracks to listen to"
+        default: "800"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - name: Install
+        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r pipeline/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: clap-larger-general-v1
+      - name: Brief fingerprints
+        run: python pipeline/directions.py
+      - name: Listen to new tracks
+        env:
+          JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
+          NEW_PER_RUN: ${{ github.event.inputs.new_per_run || '800' }}
+        run: python pipeline/catalogue.py
+      - name: Commit
+        run: |
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git pull --rebase
+          git add src/data/catalogue.json src/data/directions.json
+          git diff --cached --quiet || (git commit -m "data: catalogue $(date -u +%F)" && git push)

@@ -1,0 +1,6 @@
+# CPU-only is enough. transformers 5.x does not load CLAP correctly yet: keep 4.x.
+torch
+transformers>=4.46,<5
+librosa>=0.10
+av>=12
+numpy

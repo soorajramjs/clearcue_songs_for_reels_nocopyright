@@ -1,0 +1,20 @@
+{
+  "registers": {
+    "Luxury": { "words": ["luxury", "premium", "gift set", "exclusive", "elegant", "prestige", "high-end", "couture", "fine"], "tempo": [72, 100], "energy": "Restrained", "lead": "Piano, strings, soft pads", "tags": ["piano", "strings", "cinematic", "elegant", "classical"], "speed": ["low", "medium"], "sound": "elegant, refined, restrained music with piano and strings" },
+    "Mass": { "words": ["value", "offer", "everyday", "family", "pack", "combo", "affordable", "budget", "kids"], "tempo": [100, 124], "energy": "Bright", "lead": "Pop drums, claps, synth", "tags": ["pop", "happy", "upbeat", "positive"], "speed": ["medium", "high"], "sound": "bright, catchy, upbeat pop with claps" },
+    "Youth": { "words": ["gen z", "college", "street", "drop", "sneaker", "bold", "edgy", "streetwear", "gaming", "energy drink"], "tempo": [86, 102], "energy": "Punchy", "lead": "808s, hip-hop drums, bass", "tags": ["hiphop", "trap", "urban", "beat"], "speed": ["medium", "high"], "sound": "punchy hip hop beat with heavy 808 bass" },
+    "Wellness": { "words": ["calm", "natural", "ayurveda", "sleep", "clean", "gentle", "morning", "organic", "yoga", "skin barrier"], "tempo": [60, 88], "energy": "Soft", "lead": "Acoustic guitar, airy pads", "tags": ["ambient", "acoustic", "calm", "relaxing", "chill"], "speed": ["verylow", "low"], "sound": "calm, airy, soft acoustic music" }
+  },
+  "occasions": {
+    "Everyday": { "words": [], "accent": "No cultural accent", "key": "Major", "tags": [], "sound": "" },
+    "Festive": { "words": ["diwali", "festive", "festival", "eid", "pongal", "onam", "navratri", "holi", "wedding", "christmas", "new year", "rakhi", "durga puja", "ugadi"], "accent": "Sitar or santoor, soft bells", "key": "Major, warm", "tags": ["indian", "sitar", "festive", "world"], "sound": "festive Indian feel with sitar and bells" },
+    "Romance": { "words": ["valentine", "love", "date", "couple", "anniversary", "romantic"], "accent": "Guitar, gentle keys", "key": "Major, tender", "tags": ["romantic", "love"], "sound": "romantic and tender" },
+    "Sport": { "words": ["cricket", "match", "gym", "run", "ipl", "world cup", "football", "fitness", "workout"], "accent": "Stadium drums, chants", "key": "Major, driving", "tags": ["sport", "energetic", "drums", "motivational"], "sound": "driving stadium drums, energetic and motivational" }
+  },
+  "purposes": {
+    "Launch": { "words": ["launch", "new", "introducing", "reveal", "unveil", "coming soon"], "shape": "Slow build, lift on the reveal", "tags": ["uplifting", "build"], "sound": "building and uplifting" },
+    "Offer": { "words": ["offer", "sale", "discount", "% off", "deal", "flat", "bogo", "limited time"], "shape": "Hook in the first 2 seconds", "tags": ["energetic", "upbeat"], "sound": "upbeat with a catchy hook" },
+    "Story": { "words": ["story", "journey", "film", "emotional", "mother", "father", "memories", "nostalgia"], "shape": "Melodic arc, gentle lift", "tags": ["emotional", "inspiring", "cinematic"], "sound": "emotional, cinematic and melodic" },
+    "Tutorial": { "words": ["how to", "steps", "routine", "tutorial", "demo", "explainer", "recipe"], "shape": "Steady bed, no big peaks", "tags": ["background", "light"], "sound": "light, steady background music" }
+  }
+}
