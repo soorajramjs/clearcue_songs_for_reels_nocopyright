@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { ChartSong, Direction, Heard, Like, Market, Track } from "@/lib/types";
 import { describe } from "@/lib/heard";
 import { TrackRow } from "./TrackRow";
@@ -42,12 +43,20 @@ export function FindClient({ charts }: { charts: Record<Market, ChartSong[]> }) 
   const [brief, setBrief] = useState("");
   const [length, setLength] = useState(30);
   const [keyText, setKeyText] = useState("0:20");
-  const [market, setMarket] = useState<Market>("in");
+  // Arriving from the Trending page: /find?like=in:<apple id> presets the sound reference.
+  const params = useSearchParams();
+  const preset = useMemo(() => {
+    const [m, id] = (params.get("like") ?? "").split(":");
+    if (m !== "in" && m !== "us") return null;
+    const s = charts[m].find((x) => x.id === id);
+    return s ? { id: s.id, market: m as Market, title: s.title, artist: s.artist, genre: s.genre, bpm: s.heard?.bpm ?? null, rank: s.rank, heard: s.heard, lang: s.lang } : null;
+  }, [params, charts]);
+  const [market, setMarket] = useState<Market>(preset?.market ?? "in");
   const [loop, setLoop] = useState(true);
   const [res, setRes] = useState<Result | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [like, setLike] = useState<(Like & { rank: number; market: Market; heard?: Heard; lang: string | null }) | null>(null);
+  const [like, setLike] = useState<(Like & { rank: number; market: Market; heard?: Heard; lang: string | null }) | null>(preset);
   const [liking, setLiking] = useState<number | null>(null);
   const [lang, setLang] = useState("All");
   const [more, setMore] = useState(false);
@@ -149,6 +158,12 @@ export function FindClient({ charts }: { charts: Record<Market, ChartSong[]> }) 
             {busy ? "Finding…" : "Find music"}
           </button>
         </div>
+        {like && !res && (
+          <div className="preset">
+            Sound reference: <b>“{like.title}”</b> by {like.artist}. Write your brief and press Find music.
+            <button onClick={() => setLike(null)} aria-label="Remove the sound reference">✕</button>
+          </div>
+        )}
         {err && <div className="notice">{err}</div>}
       </section>
 

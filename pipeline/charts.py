@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from common import DATA, LABEL_NAMES, Clap, Labeller, decode, heard, http, http_json, load_json, pack, relabel, save_json
 
 OUT = DATA / "charts.json"
+HISTORY = DATA / "history.json"
 MARKETS = ["in", "us"]
 
 
@@ -72,6 +73,13 @@ def main() -> int:
                 print(f"[{market}] #{s['rank']} {s['title']} skipped: {e}", file=sys.stderr)
         out[market] = songs
     save_json(OUT, {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "labels": LABEL_NAMES, "markets": out})
+
+    # A short daily history (ids in rank order) so the site can show climbers and new entries.
+    today = datetime.now(timezone.utc).date().isoformat()
+    hist = load_json(HISTORY, {"days": []})
+    days = [d for d in hist.get("days", []) if d.get("date") != today]
+    days.append({"date": today, **{m: [s["id"] for s in out.get(m, [])] for m in MARKETS}})
+    save_json(HISTORY, {"days": sorted(days, key=lambda d: d["date"])[-28:]})
     print(f"charts: {sum(len(v) for v in out.values())} songs, {fresh} newly analysed")
     return 0
 

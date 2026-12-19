@@ -44,7 +44,7 @@ ClearCue matches by sound, so tracks and chart songs are listened to ahead of ti
 
 | Job | When | What it writes |
 |---|---|---|
-| `pipeline/charts.py` | daily, `.github/workflows/charts.yml` | `src/data/charts.json`: top 50 India + US, what we heard, fingerprints |
+| `pipeline/charts.py` | daily, `.github/workflows/charts.yml` | `src/data/charts.json`: top 50 India + US, what we heard, fingerprints; `src/data/history.json`: 28 days of ranks for climbers and new entries |
 | `pipeline/catalogue.py` | weekly, `.github/workflows/catalogue.yml` | `src/data/catalogue.json`: up to 3,000 CC BY / CC0 Jamendo tracks |
 | `pipeline/directions.py` | weekly, same job | `src/data/directions.json`: one fingerprint per music direction (64) |
 

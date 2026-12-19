@@ -78,6 +78,7 @@ When layers pull apart, register decides *how much*, occasion *which colour*, pu
 | **Three tracks, cut to fit** | Each cut chosen so the track's biggest lift lands on your product moment, with real waveforms |
 | **Trending charts** | Apple Music's India and US top 50, by language, refreshed daily on its own |
 | **Sound like a trend** | Pick a chart song: ClearCue shows what it heard (e.g. *Hip-hop · ~89 BPM · minor key · rap · heavy bass · synths*) and finds cleared tracks with the same feel, each showing what it shares |
+| **Trending page** | India and US top 50 with previews, what each song sounds like, climbers and new entries, plain-number insights (typical tempo, minor-key share, the standout sound, languages) and a shortlist of songs that are easy to cut a reel to |
 | **Matched by sound** | Briefs and chart songs are matched to how tracks actually sound, not just their tags |
 | **Downloads** | MP3 cut, WAV cut, full track, licence record, credit line for the caption |
 | **No AI music** | Every track is by an independent artist |
@@ -104,6 +105,7 @@ Keys, the Switchboard hook-up and deploying to Vercel are in the [setup guide](d
 | [`src/lib/sound.ts`](src/lib/sound.ts) | Matching by sound fingerprints, at request time |
 | [`src/lib/layers.json`](src/lib/layers.json) | Trigger words, recipes and sound descriptions for the three layers (shared with the pipeline) |
 | [`pipeline/`](pipeline) | The listening jobs: charts (daily), catalogue and brief fingerprints (weekly) |
+| [`src/lib/insights.ts`](src/lib/insights.ts) | The Trending page's insights: templates over counts, no AI |
 | [`src/lib/charts.ts`](src/lib/charts.ts) | The chart strip: analysed charts first, live Apple feed as fallback |
 | [`src/app/find/`](src/app/find) | The brief → tracks flow |
 

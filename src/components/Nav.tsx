@@ -10,6 +10,9 @@ export function Nav() {
       <Link href="/" className={path === "/" ? "on" : ""}>
         About
       </Link>
+      <Link href="/trending" className={path.startsWith("/trending") ? "on" : ""}>
+        Trending
+      </Link>
       <Link href="/find" className={path.startsWith("/find") ? "on" : ""}>
         Find music for my reel
       </Link>
